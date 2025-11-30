@@ -1,0 +1,418 @@
+body {
+    font-family: "Cal Sans";
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #f4f4f4, #e0e0e0);
+}
+
+body::before,
+body::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+    opacity: 0.25; 
+}
+
+body::before {
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, #0ea5a4 0%, #065f73 100%);
+    top: -100px;
+    left: -140px;
+}
+
+body::after {
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, #3b82f6 0%, #1e40af 100%);
+    bottom: -130px;
+    right: -180px;
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.98) 100%);
+    border-radius: 20px;
+    border: 3px solid var(--accent);
+    padding: 40px 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+:root {
+    --accent: #0ea5a4;
+    --dark: #0b1320;
+    --muted: #6b7280;
+    --card: #ffffff;
+}
+
+#header-bar {
+    background: linear-gradient(to right, #0056b3, #0ea5a4);
+    color: white;
+    padding: 15px 20px;
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-bottom-left-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.8em;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.search-container input, .search-container button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    margin-right: 5px;
+}
+
+.search-container button {
+    background-color: #0ea5a4;
+    color: white;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-container button:hover {
+    background-color: #028e87;
+}
+
+.user-nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 15px;
+    font-weight: 600;
+}
+
+#main-navigation {
+    background-color: rgba(0, 123, 255, 0.9);
+    padding: 10px 0;
+    font-family: "Google Sans Flex";
+    position: relative;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#main-navigation nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+}
+
+#main-navigation nav ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 16px;
+    font-weight: bold;
+    transition: 0.3s;
+    border-radius: 6px;
+}
+
+#main-navigation nav ul li a:hover,
+#main-navigation nav ul li a.active {
+    background-color: rgba(255,255,255,0.15);
+}
+
+/* --- NEW: Hero Section Styling --- */
+#hero-section {
+    /* *** IMPORTANT: Change the image path below! *** */
+    background-image: url('https://www.agoda.com/wp-content/uploads/2020/05/Feature-photo-cebu-skyline-what-to-do-in-cebu-city-Philippines.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 600px; /* Adjust height as needed */
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    text-align: center;
+    color: white; /* Text color over the image */
+    position: relative;
+}
+
+/* Optional: Add a subtle overlay to ensure text readability */
+#hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.4); /* Dark semi-transparent overlay */
+}
+
+.hero-content {
+    z-index: 10; /* Ensures content is above the overlay */
+    max-width: 800px;
+    padding: 20px;
+}
+
+#hero-section h2 {
+    font-size: 3.5em;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+#hero-section p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.cta-button {
+    background-color: #ffc107; /* Bright yellow/orange color */
+    color: #333;
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    padding: 15px 30px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    border: none;
+}
+
+.cta-button:hover {
+    background-color: #e0a800;
+}
+
+
+/* --- Featured Attractions Section Styling --- */
+#featured-attractions {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #f8f9fa; /* Neutral Light background */
+}
+
+#featured-attractions h3 {
+    font-size: 2em;
+    margin-bottom: 5px;
+    color: #0056b3; /* Primary Blue */
+}
+
+#featured-attractions p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.card-container {
+    display: flex;
+    justify-content: space-around; /* Distributes space between cards */
+    gap: 30px; /* Space between cards */
+    max-width: 1200px;
+    margin: 0 auto 40px; /* Center container and add bottom margin */
+}
+
+.attraction-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 30%; /* Three cards in a row */
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.attraction-card:hover {
+    transform: translateY(-5px); /* Lift card on hover */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.attraction-card img {
+    width: 100%;
+    height: 200px; /* Fixed height for consistent look */
+    object-fit: cover; /* Ensures image covers the area without distortion */
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h4 {
+    margin-top: 0;
+    color: #0056b3;
+}
+
+.details-button {
+    display: inline-block;
+    background-color: #ffc107; /* Sunset Gold */
+    color: #333;
+    padding: 8px 15px;
+    margin-top: 10px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.details-button:hover {
+    background-color: #e0a800;
+}
+
+.view-all-button {
+    background-color: #007bff; /* Sky Blue */
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+}
+
+.view-all-button:hover {
+    background-color: #0056b3; /* Deep Ocean */
+}
+/* 1. Outer Container: Ensures horizontal layout and spacing */
+.card-container {
+    display: flex; /* <-- THIS KEEPS THEM IN A ROW */
+    justify-content: space-around; 
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0 auto 40px; 
+}
+
+/* 2. Individual Card: Ensures it takes up a set width and is ready for vertical content stacking */
+.attraction-card {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 30%; /* Three cards in a row */
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+    /* Make card itself a vertical Flexbox container */
+    display: flex; 
+    flex-direction: column; 
+}
+
+/* 3. Card Info: Allows the text content to grow and push the button down */
+.card-info {
+
+    /* Make the info area a vertical Flexbox container that takes up all remaining space */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* <-- This is CRUCIAL for pushing the button down */
+}
+
+/* 4. Details Button: Pushes itself to the bottom */
+.details-button {
+    /* ... (rest of your styling) ... */
+    margin-top: auto; /* <-- This pushes the button down */
+}
+
+@media (max-width: 992px) {
+
+    #header-bar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .header-right {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #main-navigation nav ul {
+        flex-wrap: wrap;
+        gap: 5px;
+        padding: 10px;
+    }
+
+    #hero-section h2 {
+        font-size: 2.6em;
+    }
+    #hero-section p {
+        font-size: 1.3em;
+    }
+
+
+    .card-container {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .attraction-card {
+        width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .search-container {
+        width: 100%;
+        display: flex;
+    }
+
+    .search-container input {
+        flex: 1;
+    }
+
+    /* hero section */
+    #hero-section {
+        height: 450px;
+    }
+
+    #hero-section h2 {
+        font-size: 2em;
+    }
+    #hero-section p {
+        font-size: 1.1em;
+    }
+
+    /* attraction cards → 1 column */
+    .attraction-card {
+        width: 90%;
+    }
+
+    /* navigation */
+    #main-navigation nav ul {
+        flex-direction: column;
+    }
+
+    #main-navigation nav ul li a {
+        padding: 12px;
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+
+    #header-bar h1 {
+        font-size: 1.4em;
+    }
+
+    #hero-section {
+        height: 380px;
+        padding: 20px;
+    }
+
+    #hero-section h2 {
+        font-size: 1.7em;
+    }
+
+    #hero-section p {
+        font-size: 1em;
+    }
+
+    .cta-button {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+
+    .attraction-card img {
+        height: 160px;
+    }
+}
